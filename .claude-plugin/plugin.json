@@ -1,0 +1,8 @@
+{
+  "name": "fmadotto-github-html-deck",
+  "description": "Build, edit and critique GitHub-branded HTML slide decks the way Federico Madotto builds them: dark GitHub style, speaker notes, presenter window, his writing voice, customer-safe research rules, and a story-flow check after every change.",
+  "version": "1.0.0",
+  "author": { "name": "Federico Madotto" },
+  "repository": "https://github.com/fmadotto/fmadotto-github-html-deck",
+  "skills": ["./skills/fmadotto-github-html-deck"]
+}
