@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>THESIS LINE · GitHub Copilot · Month YYYY</title>
+<style>
+/* Font: relative URL in src/, inlined as base64 by scripts/inline_assets.py */
+@font-face{font-family:Mona;src:url("fonts/MonaSans.woff2") format("woff2");font-weight:100 900;font-display:swap}
+:root{--bg:#0d1117;--surf:#161b22;--line:#30363d;--fg:#f0f6fc;--mut:#9198a1;--dim:#6e7681;--g:#3fb950;--gd:#238636;--r:#ff7b72;--mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;--s:1}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#010409;color:var(--fg);font-family:Mona,"Mona Sans",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body{overflow:hidden}
+a{color:inherit}
+#deck{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform:translate(-50%,-50%) scale(var(--s))}
+.frame{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .35s ease}
+.frame.active{opacity:1;visibility:visible}
+.slide{position:relative;width:1280px;height:720px;background:var(--bg);overflow:hidden;padding:72px 88px 64px}
+.mark{position:absolute;top:40px;right:48px;width:28px;height:28px;fill:var(--fg);opacity:.9}
+.sec{position:absolute;top:44px;left:88px;font:500 13px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.sec b{color:var(--g);font-weight:500}
+.src{position:absolute;left:88px;bottom:30px;right:300px;font-size:13px;line-height:1.4;color:var(--dim)}
+.src a{color:var(--mut);text-decoration:none;border-bottom:1px solid #3d444d}
+/* footer: presenter name in the header (mono) font, slide number in green */
+.slide>div.foot{position:absolute;right:88px;bottom:30px;display:flex;gap:14px;font:500 12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.slide>div.foot b{color:var(--g);font-weight:500}
+
+h1,h2,h3,p{margin:0}
+h1{font-size:60px;line-height:1.04;font-weight:700;letter-spacing:-.025em}
+h2{font-size:48px;line-height:1.08;font-weight:700;letter-spacing:-.02em}
+h3{font-size:24px;line-height:1.2;font-weight:650;letter-spacing:-.01em}
+.lede{font-size:24px;line-height:1.4;color:var(--mut)}
+.g{color:var(--g)} .r{color:var(--r)} .m{color:var(--mut)}
+.top{margin-top:40px}
+.foot-line{margin-top:44px;font-size:21px;color:var(--mut);line-height:1.45}
+.foot-line b{color:var(--fg);font-weight:600}
+.lbl{font:500 13px var(--mono);color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+code{font-family:var(--mono);font-size:.88em;background:#1f2630;border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+
+/* reveal on enter (never combine .rv with data-step: the animation overrides opacity) */
+.frame.active .rv{animation:rv .55s cubic-bezier(.2,.7,.2,1) both}
+.frame.active .rv:nth-child(2){animation-delay:.08s}.frame.active .rv:nth-child(3){animation-delay:.16s}.frame.active .rv:nth-child(4){animation-delay:.24s}.frame.active .rv:nth-child(5){animation-delay:.32s}.frame.active .rv:nth-child(6){animation-delay:.4s}
+@keyframes rv{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+/* step builds: elements with data-step="1..n" appear one per → press */
+.slide [data-step]{transition:opacity .45s ease}
+.slide [data-step].pending{opacity:0}
+
+/* cover */
+.cover{display:flex;flex-direction:column;justify-content:center}
+.cover .eyb{position:absolute;left:88px;top:62px;font-size:19px;color:var(--mut)}
+.cover .brand{position:absolute;right:72px;top:54px;display:flex;align-items:center;gap:10px;font-size:23px;font-weight:700}
+.cover .brand svg{width:32px;height:32px;fill:var(--fg)}
+.cover h1{font-size:92px;line-height:.98;font-weight:750;letter-spacing:-.04em;margin-top:-10px}
+.cover h1 span{display:block}
+.cover .who{position:absolute;left:88px;bottom:58px;display:flex;align-items:center;gap:22px;font-size:20px;line-height:1.55;color:var(--mut)}
+.cover .who p:first-child{color:var(--fg)}
+.who img.me{width:76px;height:76px;border-radius:50%;object-fit:cover;clip-path:circle(46%)}
+
+/* agenda: items must match the data-sec labels and dividers word for word */
+.agenda{margin-top:48px;padding:0;display:grid;max-width:900px}
+.agenda li{list-style:none;display:grid;grid-template-columns:72px 1fr;align-items:baseline;padding:18px 0;border-top:1px solid var(--line);font-size:30px;font-weight:600;letter-spacing:-.01em}
+.agenda li:last-child{border-bottom:1px solid var(--line)}
+.agenda li span{font:500 18px var(--mono);color:var(--g)}
+
+/* act divider */
+.div{display:flex;flex-direction:column;justify-content:center}
+.div .k{font:500 16px var(--mono);color:var(--g);letter-spacing:.06em;text-transform:uppercase}
+.div h1{font-size:88px;margin-top:20px;letter-spacing:-.035em}
+.div p{margin-top:28px;font-size:24px;color:var(--mut);max-width:820px;line-height:1.45}
+
+/* big number / stats */
+.hero{display:grid;grid-template-columns:auto 1fr;gap:64px;align-items:center;margin-top:120px}
+.hero .num{font-size:230px;font-weight:700;letter-spacing:-.05em;line-height:.85;color:var(--g)}
+.hero p{font-size:32px;line-height:1.3;font-weight:500}
+.hero p + p{font-size:22px;color:var(--mut);font-weight:400;margin-top:24px}
+.stats{margin-top:56px;display:grid;grid-template-columns:repeat(3,1fr);gap:48px}
+.stat .n{font-size:96px;font-weight:700;letter-spacing:-.04em;color:var(--r);line-height:1}
+.stat.ok .n{color:var(--g)}
+.stat p{font-size:22px;margin-top:14px;line-height:1.35}
+
+/* quote */
+.quote{display:flex;flex-direction:column;justify-content:center;height:100%}
+.quote blockquote{margin:0;font-size:64px;line-height:1.1;font-weight:700;letter-spacing:-.03em;max-width:1050px}
+.quote .by{margin-top:36px;font-size:22px;color:var(--mut)}
+
+/* steps / columns */
+.steps{margin-top:48px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.step{border-top:3px solid var(--g);padding-top:20px}
+.step .k{font:500 14px var(--mono);color:var(--g)}
+.step h3{margin:10px 0 12px;font-size:26px}
+.step p{font-size:19px;line-height:1.45;color:var(--mut)}
+
+/* product slide: text left, real screenshot right */
+.prod{display:grid;grid-template-columns:430px 1fr;gap:52px;height:100%;align-items:center}
+.prod h2{font-size:44px}
+.prod ul{margin:28px 0 0;padding:0;list-style:none}
+.prod li{padding:12px 0 12px 26px;position:relative;font-size:19px;line-height:1.45;color:var(--mut);border-top:1px solid var(--line)}
+.prod li:before{content:"";position:absolute;left:2px;top:22px;width:8px;height:8px;border-radius:2px;background:var(--g)}
+.prod li b{color:var(--fg);font-weight:600}
+.shot{border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#010409}
+.shot img{display:block;width:100%;height:auto}
+
+/* tiles (maps, recaps) */
+.tile{border:1px solid var(--line);border-radius:10px;padding:16px 18px;background:var(--surf)}
+.tile b{display:block;font-size:20px;font-weight:650}
+.tile span{display:block;font-size:16px;color:var(--mut);margin-top:6px;line-height:1.4}
+.tile.cp{border-color:var(--g)}
+
+/* row breadcrumb, driven by data-row and main[data-rows] */
+.crumb{position:absolute;top:40px;right:96px;display:flex;gap:6px;font:500 11px/1 var(--mono);text-transform:uppercase;letter-spacing:.05em}
+.crumb span{padding:5px 9px;border:1px solid var(--line);border-radius:999px;color:var(--dim)}
+.crumb span.on{color:var(--g);border-color:var(--g)}
+
+/* resources */
+.refs{margin-top:28px;columns:2;column-gap:56px;font-size:16px;line-height:1.5;color:var(--mut)}
+.refs p{break-inside:avoid;margin-bottom:12px}
+.refs a{color:var(--fg);text-decoration:none;border-bottom:1px solid #3d444d}
+
+/* chrome */
+.notes{display:none}
+.chrome{position:fixed;z-index:10;font:500 13px var(--mono);color:var(--mut)}
+#progress{position:fixed;left:0;top:0;height:3px;background:var(--g);z-index:10;transition:width .3s}
+#counter{right:22px;bottom:16px}
+#nav{left:22px;bottom:12px;display:flex;gap:6px}
+#nav button{background:#161b22;border:1px solid var(--line);color:var(--fg);border-radius:6px;width:34px;height:28px;cursor:pointer;font:14px var(--mono)}
+#nav button:hover{border-color:var(--g)}
+#hint{left:50%;bottom:16px;transform:translateX(-50%);transition:opacity 1s;opacity:.9}
+#hint.off{opacity:0}
+#notes{left:50%;transform:translateX(-50%);bottom:52px;width:min(1100px,92vw);background:rgba(22,27,34,.96);border:1px solid var(--line);border-radius:10px;padding:14px 18px;font:15px/1.5 Mona,-apple-system,sans-serif;color:var(--fg);display:none}
+#notes a{color:var(--g)}
+body.shownotes #notes{display:block}
+
+/* grid overview (G) */
+body.grid{overflow:auto}
+body.grid #deck{position:static;transform:none;width:auto;height:auto;display:grid;grid-template-columns:repeat(auto-fill,282px);justify-content:center;gap:22px;padding:40px 24px 80px}
+body.grid .frame{position:relative;inset:auto;width:282px;height:159px;opacity:1;visibility:visible;overflow:hidden;border-radius:6px;outline:1px solid var(--line);cursor:pointer;transition:none}
+body.grid .frame.active{outline:3px solid var(--g)}
+body.grid .slide{transform:scale(.2203);transform-origin:0 0}
+body.grid .frame .rv{animation:none!important}
+body.grid .slide [data-step].pending{opacity:1}
+body.grid .frame:after{content:attr(data-n);position:absolute;left:6px;bottom:4px;font:500 11px var(--mono);color:var(--mut)}
+body.grid #nav,body.grid #hint,body.grid #notes{display:none}
+
+@page{size:1280px 720px;margin:0}
+@media print{
+  html,body{background:var(--bg);overflow:visible;height:auto}
+  #deck{position:static;transform:none;width:1280px;height:auto}
+  .frame{position:relative;inset:auto;opacity:1;visibility:visible;break-after:page;width:1280px;height:720px;transition:none}
+  .frame.last{break-after:auto}
+  .rv{animation:none!important}
+  .slide [data-step].pending{opacity:1}
+  .chrome,#progress{display:none!important}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body data-presenter="Federico Madotto">
+<div id="progress"></div>
+<!-- data-rows: the framework the crumbs track. Remove it if the deck has no map. -->
+<main id="deck" data-rows="Define,Deliver,Detect">
+
+<section class="slide cover">
+  <p class="eyb rv">Month YYYY</p>
+  <div class="brand"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#gh"/></svg><span>GitHub</span></div>
+  <h1 class="rv"><span>First half</span><span>of the thesis.</span><span>Second half</span><span>of the <em class="g" style="font-style:normal">thesis</em>.</span></h1>
+  <div class="who rv"><img class="me" src="federico.jpg" alt="Federico Madotto"><div><p>Federico Madotto</p><p>Senior Solutions Engineer, GitHub</p></div></div>
+  <aside class="notes">Read the thesis out loud, then park it. → Next: the plan.</aside>
+</section>
+
+<section class="slide">
+  <h2 class="top rv">Agenda</h2>
+  <ol class="agenda">
+    <li class="rv"><span>1</span><div>Act one name</div></li>
+    <li class="rv"><span>2</span><div>Act two name</div></li>
+    <li class="rv"><span>3</span><div>How to start</div></li>
+  </ol>
+  <aside class="notes">Point out how the acts map to the thesis. → Next: Act one name.</aside>
+</section>
+
+<section class="slide div" data-sec="<b>1</b> · Act one name">
+  <p class="k rv">Act one</p>
+  <h1 class="rv">A divider says the act's claim.</h1>
+  <p class="rv">One sentence that links back to the previous act.</p>
+  <aside class="notes">Bridge from the last slide. → Next: the first proof.</aside>
+</section>
+
+<section class="slide" data-sec="<b>1</b> · Act one name" data-row="Define">
+  <h2 class="top rv">A slide title is a full claim</h2>
+  <div class="steps">
+    <div class="step" data-step="1"><p class="k">01</p><h3>First point</h3><p>One short line.</p></div>
+    <div class="step" data-step="2"><p class="k">02</p><h3>Second point</h3><p>One short line.</p></div>
+    <div class="step" data-step="3"><p class="k">03</p><h3>Third point</h3><p>One short line.</p></div>
+  </div>
+  <p class="foot-line rv"><b>The takeaway in one line.</b> It sets up the next slide.</p>
+  <p class="src"><a href="https://docs.github.com/copilot">GitHub Docs</a></p>
+  <aside class="notes">What to say. Detail that didn't fit on the slide lives here. → Next: the first proof.</aside>
+</section>
+
+<section class="slide" data-sec="Questions">
+  <h1 class="top rv" style="margin-top:200px;font-size:96px">Questions?</h1>
+  <aside class="notes">→ Next: resources.</aside>
+</section>
+
+</main>
+
+<svg width="0" height="0" style="position:absolute"><symbol id="gh" viewBox="0 0 16 16"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></symbol></svg>
+
+<div id="nav" class="chrome"><button id="prev" aria-label="Previous slide">←</button><button id="next" aria-label="Next slide">→</button></div>
+<div id="hint" class="chrome">← → to move · G overview · F fullscreen · P presenter</div>
+<div id="notes" class="chrome"></div>
+<div id="counter" class="chrome">01 / 01</div>
+
+<script>
+(function(){
+  var deck=document.getElementById('deck');
+  var who=document.body.dataset.presenter||'';
+  var rows=(deck.dataset.rows||'').split(',').filter(Boolean);
+  var slides=[].slice.call(deck.querySelectorAll('.slide'));
+  var frames=slides.map(function(s,i){
+    var f=document.createElement('div');f.className='frame';f.dataset.n=i+1;
+    s.parentNode.insertBefore(f,s);f.appendChild(s);
+    if(!s.classList.contains('cover')){
+      var m=document.createElementNS('http://www.w3.org/2000/svg','svg');
+      m.setAttribute('class','mark');m.setAttribute('viewBox','0 0 16 16');m.setAttribute('aria-hidden','true');
+      var u=document.createElementNS('http://www.w3.org/2000/svg','use');u.setAttribute('href','#gh');m.appendChild(u);s.appendChild(m);
+      var ft=document.createElement('div');ft.className='foot';ft.innerHTML='<span>'+who+'</span><b>'+String(i+1).padStart(2,'0')+'</b>';s.appendChild(ft);
+    }
+    if(s.dataset.row&&rows.length){var c=document.createElement('div');c.className='crumb';rows.forEach(function(r){var sp=document.createElement('span');sp.textContent=r;if(s.dataset.row.split(',').indexOf(r)>-1)sp.className='on';c.appendChild(sp)});s.appendChild(c);}
+    if(s.dataset.sec){var d=document.createElement('div');d.className='sec';d.innerHTML=s.dataset.sec;s.insertBefore(d,s.firstChild);}
+    f.addEventListener('click',function(){if(document.body.classList.contains('grid')){toggleGrid(false);go(i);}});
+    return f;
+  });
+  var N=frames.length,cur=0;frames[N-1].classList.add('last');
+  var pad=function(n){return (n<10?'0':'')+n};
+  function fit(){document.documentElement.style.setProperty('--s',Math.min(innerWidth/1280,innerHeight/720)*0.96)}
+  function steps(k){return [].slice.call(slides[k].querySelectorAll('[data-step]'))}
+  function next(){
+    var p=steps(cur).filter(function(e){return e.classList.contains('pending')});
+    if(!p.length)return go(cur+1);
+    var m=Math.min.apply(null,p.map(function(e){return +e.dataset.step}));
+    p.forEach(function(e){if(+e.dataset.step===m)e.classList.remove('pending')});
+  }
+  function go(i,noHash){
+    i=Math.max(0,Math.min(N-1,i));
+    var back=i<cur;
+    steps(i).forEach(function(e){e.classList.toggle('pending',!back)});
+    var nt=slides[i].querySelector('.notes');document.getElementById('notes').innerHTML=nt?nt.innerHTML:'';
+    frames[cur].classList.remove('active');cur=i;frames[cur].classList.add('active');
+    document.getElementById('counter').textContent=pad(cur+1)+' / '+pad(N);
+    document.getElementById('progress').style.width=((cur+1)/N*100)+'%';
+    if(!noHash&&location.hash!=='#'+(cur+1))history.replaceState(null,'','#'+(cur+1));
+    syncPresenter();
+  }
+
+  /* Presenter window (P). An about:blank popup shares the opener's origin,
+     so it can read and drive the deck directly, even from file://. */
+  var pw=null,t0=0;
+  function ttl(k){if(k>=N)return 'End of deck';var h=slides[k].querySelector('h1,h2,blockquote');return (h?[].map.call(h.childNodes,function(n){return n.textContent}).join(' '):'').replace(/\s+/g,' ').trim()||('Slide '+(k+1))}
+  function syncPresenter(){
+    if(!pw||pw.closed)return;var d=pw.document;
+    var nt=slides[cur].querySelector('.notes');
+    d.getElementById('pn').innerHTML=nt?nt.innerHTML:'<i>No notes for this slide.</i>';
+    d.getElementById('pc').textContent=pad(cur+1)+' / '+pad(N);
+    d.getElementById('pt').textContent=ttl(cur);
+    d.getElementById('px').textContent=ttl(cur+1);
+  }
+  function openPresenter(){
+    if(pw&&!pw.closed){pw.focus();return}
+    pw=window.open('','deck-presenter','width=1000,height=680');if(!pw)return;
+    t0=Date.now();var d=pw.document;
+    d.open();d.write('<!doctype html><title>Presenter · '+document.title+'</title><style>body{margin:0;background:#0d1117;color:#e6edf3;font:22px/1.55 -apple-system,Mona,sans-serif;padding:28px 36px}#top{display:flex;justify-content:space-between;align-items:baseline;font:600 16px ui-monospace,monospace;color:#8b949e;letter-spacing:.06em}#pk{font-size:34px;color:#3fb950}#pt{font:700 30px/1.25 -apple-system,sans-serif;margin:14px 0 18px}#pn{border-top:1px solid #30363d;padding-top:18px}#pn a{color:#3fb950}#nx{position:fixed;left:36px;right:36px;bottom:22px;color:#8b949e;font-size:17px;border-top:1px solid #30363d;padding-top:12px}#nx b{color:#e6edf3}</style><div id="top"><span id="pc"></span><span id="pk">00:00</span><span>\u2190 \u2192 move \u00b7 R reset timer</span></div><div id="pt"></div><div id="pn"></div><div id="nx">Next: <b id="px"></b></div>');d.close();
+    d.addEventListener('keydown',function(e){
+      if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();next()}
+      else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(cur-1)}
+      else if(e.key==='r'||e.key==='R'){t0=Date.now()}
+    });
+    setInterval(function(){if(pw.closed)return;var s=Math.floor((Date.now()-t0)/1000);pw.document.getElementById('pk').textContent=pad(Math.floor(s/60))+':'+pad(s%60)},1000);
+    syncPresenter();
+  }
+  function toggleGrid(on){document.body.classList.toggle('grid',on);if(on)frames[cur].scrollIntoView({block:'center'})}
+  function fromHash(){var n=parseInt(location.hash.slice(1),10);if(n>=1&&n<=N)go(n-1,true)}
+  var buf='',bufT;
+  addEventListener('keydown',function(e){
+    if(e.metaKey||e.ctrlKey||e.altKey)return;
+    var g=document.body.classList.contains('grid');
+    switch(e.key){
+      case 'ArrowRight':case ' ':case 'PageDown':e.preventDefault();if(!g)next();break;
+      case 'ArrowLeft':case 'PageUp':e.preventDefault();if(!g)go(cur-1);break;
+      case 'n':case 'N':document.body.classList.toggle('shownotes');break;
+      case 'p':case 'P':openPresenter();break;
+      case 'Home':go(0);break;
+      case 'End':go(N-1);break;
+      case 'g':case 'G':toggleGrid(!g);break;
+      case 'Escape':toggleGrid(false);break;
+      case 'f':case 'F':if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();break;
+      default:
+        if(/^[0-9]$/.test(e.key)){buf+=e.key;clearTimeout(bufT);bufT=setTimeout(function(){var n=parseInt(buf,10);buf='';if(n>=1&&n<=N){toggleGrid(false);go(n-1)}},450);}
+    }
+  });
+  document.getElementById('prev').onclick=function(){go(cur-1)};
+  document.getElementById('next').onclick=function(){next()};
+  addEventListener('resize',fit);addEventListener('hashchange',fromHash);
+  fit();go(0,true);fromHash();
+  setTimeout(function(){document.getElementById('hint').classList.add('off')},4000);
+})();
+</script>
+</body>
+</html>

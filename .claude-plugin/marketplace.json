@@ -1,0 +1,21 @@
+{
+  "name": "fmadotto-github-html-deck",
+  "owner": {
+    "name": "Federico Madotto"
+  },
+  "metadata": {
+    "description": "Federico Madotto's GitHub-style HTML deck builder for Copilot",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "fmadotto-github-html-deck",
+      "description": "Build, edit and critique GitHub-branded HTML slide decks the way Federico Madotto builds them: dark GitHub style, Mona Sans, speaker notes, presenter window, his writing voice, customer-safe research rules, and a story-flow check after every change.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/fmadotto-github-html-deck"
+      ]
+    }
+  ]
+}
